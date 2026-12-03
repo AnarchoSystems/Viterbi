@@ -1,0 +1,30 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  paranoid:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Bubblewrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Verify the project proofs
+        run: |
+          lake build Viterbi ViterbiPMF ViterbiMathlib
+          export_file=$(mktemp)
+          trap 'rm -f "$export_file"' EXIT
+          lake env lean --run scripts/Export.lean Viterbi ViterbiPMF ViterbiMathlib > "$export_file"
+          lake check --paranoid --from-export "$export_file"

@@ -14,13 +14,46 @@ For a fixed observation block, I derived inequalities on the initial distributio
 
 The TU Darmstadt mathematics department lists the thesis, *Viterbi-Algorithms, Glättung und versteckte Markovmodelle*, in its [2017–18 annual report](https://www.mathematik.tu-darmstadt.de/media/mathematik/forschung/jahresberichte/jahresbericht1718.pdf#page=180). Yes, my last name used to be Pfeifer at the time.
 
-## Attribution and original contribution
+## Attribution and thesis contribution
 
 The classical Viterbi algorithm is due to Andrew J. Viterbi (1967). Online decoding by coalescence of backtracking paths predates my thesis; in particular, Ardö and colleagues (2007) used this principle for real-time event detection, and Šrámek (2007) studied online decoding and memory reclamation. Bloit and Rodet (2008) also investigated short-time Viterbi decoding.
 
 My thesis decomposed the question of when online Viterbi is advantageous into three subproblems and answered one of them: the characterization of favourable initial distributions for a given observation block and candidate origin by critical inequalities, with the associated convexity and interior-point results. It did not introduce the classical or online Viterbi algorithm.
 
-In this formalization, `Decoder.optimal_trace` and `Model.globalPrefix_correct` concern the established algorithmic foundations. `criticalRatio_iff`, `Model.criticalRatio_prior_iff`, `fuses_of_criticalRatio_lt`, `convex_winningWeights` and `exists_interior_winningPrior` concern the thesis's principal result and its geometric consequences. The distinction between weak and strict dominance, and the explicit counterexample `weakDominance_does_not_force_fusion`, are part of the AI-assisted correction and formalization.
+In this formalization, `Decoder.optimal_trace` and `Model.globalPrefix_correct` concern the established algorithmic foundations. `criticalRatio_iff`, `Model.criticalRatio_prior_iff`, `fuses_of_criticalRatio_lt`, `convex_winningWeights` and `exists_interior_winningPrior` concern the thesis's principal result and its geometric consequences. The application of the distinction between weak and strict dominance to correct the thesis statement, and the explicit counterexample `weakDominance_does_not_force_fusion`, are part of the AI-assisted correction and formalization.
+
+### Closely related earlier work
+
+Similar lines of reasoning existed before my thesis, which I had not found at the time. A subsequent AI-assisted literature search identified J. Lember and A. Koloydenko, [*The adjusted Viterbi training for hidden Markov models*](https://arxiv.org/abs/0803.2394), Bernoulli 14(1), 180–206 (2008), especially Definitions 3.1–3.2 and equations (3.4) and (3.8). Their higher-order nodes and strong nodes substantially anticipate the dominance inequalities and the distinction between weak and strict dominance discussed here.
+
+Their equation (3.8) is
+
+$
+\delta_u(l)p_{lj}^{(r)}(u)\geq\delta_u(i)p_{ij}^{(r)}(u).
+$
+
+For comparison, take their initial time $u=1$ and identify their hidden states $l,i,j$ with my thesis's $x,x',z$, respectively. Their initial score $\delta_1(l)=\pi_l f_l(x_1)$ corresponds to $\pi(x)Q_0(x)$ in the thesis (which indexes observations from zero). Their $p_{lj}^{(r)}(1)$ is a maximum continuation weight, excluding the terminal emission; for a block ending at thesis time $n$, take $r=n-1$ and multiply by the common terminal emission $Q_n(z)$. On supported endpoints this gives the continuation weight $C(x,z)$ used below (Lean: `continuation`).
+
+Thus the corresponding dominance inequality is
+
+$
+\pi(x)Q_0(x)C(x,z)\geq\pi(x')Q_0(x')C(x',z).
+$
+
+Where the denominators are positive, division and maximization over endpoints reachable from both origins yield the thesis's critical-ratio form
+
+$
+\frac{\pi(x)}{\pi(x')}\geq
+\frac{Q_0(x')}{Q_0(x)}
+\max_{z\in D_n(x)\cap D_n(x')}
+\frac{C(x',z)}{C(x,z)}.
+$
+
+Lember and Koloydenko also explicitly give a maximum-of-ratios reformulation for order-zero nodes immediately before introducing higher-order nodes. Their strong-node condition uses strict inequalities against competing origins, and they explicitly discuss the need for appropriate tie-breaking at weak nodes. The thesis and the Lean development restrict attention to relevant reachable or supported endpoints, so zero-weight cases need separate treatment rather than identifying the definitions verbatim.
+
+The literature search did not locate an earlier statement of the exact critical-ratio characterization restricted to overlapping reachable endpoint sets, or of the specific convexity and full-support relative-interior results for favourable initial distributions with a fixed observation block. These geometric results are natural consequences of the linear dominance inequalities. Related earlier geometric work includes E. H. Kuo, [*Viterbi Sequences and Polytopes*](https://arxiv.org/abs/math/0401342) (2004 preprint), although its parameter-space question is different.
+
+This is a preliminary literature comparison, not an exhaustive priority investigation. The absence of an exact match in this search is not a claim of novelty. The results are presented here as independently derived in my thesis, with the substantial earlier overlap acknowledged.
 
 ### Selected references from the thesis
 

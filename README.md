@@ -14,6 +14,24 @@ For a fixed observation block, I derived inequalities on the initial distributio
 
 The TU Darmstadt mathematics department lists the thesis, *Viterbi-Algorithms, Glättung und versteckte Markovmodelle*, in its [2017–18 annual report](https://www.mathematik.tu-darmstadt.de/media/mathematik/forschung/jahresberichte/jahresbericht1718.pdf#page=180). Yes, my last name used to be Pfeifer at the time.
 
+## Attribution and original contribution
+
+The classical Viterbi algorithm is due to Andrew J. Viterbi (1967). Online decoding by coalescence of backtracking paths predates my thesis; in particular, Ardö and colleagues (2007) used this principle for real-time event detection, and Šrámek (2007) studied online decoding and memory reclamation. Bloit and Rodet (2008) also investigated short-time Viterbi decoding.
+
+My thesis decomposed the question of when online Viterbi is advantageous into three subproblems and answered one of them: the characterization of favourable initial distributions for a given observation block and candidate origin by critical inequalities, with the associated convexity and interior-point results. It did not introduce the classical or online Viterbi algorithm.
+
+In this formalization, `Decoder.optimal_trace` and `Model.globalPrefix_correct` concern the established algorithmic foundations. `criticalRatio_iff`, `Model.criticalRatio_prior_iff`, `fuses_of_criticalRatio_lt`, `convex_winningWeights` and `exists_interior_winningPrior` concern the thesis's principal result and its geometric consequences. The distinction between weak and strict dominance, and the explicit counterexample `weakDominance_does_not_force_fusion`, are part of the AI-assisted correction and formalization.
+
+### Selected references from the thesis
+
+- A. J. Viterbi, *Error bounds for convolutional codes and an asymptotically optimum decoding algorithm*, IEEE Transactions on Information Theory 13(2), 260–269 (1967).
+- H. Ardö, K. Åström and R. Berthilsson, *Online Viterbi Optimisation for Simple Event Detection in Video*, ICVSS (2007).
+- R. Šrámek, *The on-line Viterbi algorithm*, master's thesis, Comenius University, Bratislava (2007).
+- *On-line Viterbi algorithm and its relationship to random walks* (2007), [arXiv:0704.0062](https://arxiv.org/abs/0704.0062).
+- J. Bloit and X. Rodet, *Short-time Viterbi for online HMM decoding: evaluation on a real-time phone recognition task*, ICASSP (2008).
+
+The original thesis also acknowledges Volker Betz and Stéphane Le Roux for their examples, suggestions and criticism during the development of its online Viterbi chapter.
+
 ## Checking the proofs
 
 With Elan and Bubblewrap installed on Linux, you can reproduce the CI check locally:

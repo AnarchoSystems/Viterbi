@@ -28,26 +28,26 @@ Similar lines of reasoning existed before my thesis, which I had not found at th
 
 Their equation (3.8) is
 
-$
-\delta_u(l)p_{lj}^{(r)}(u)\geq\delta_u(i)p_{ij}^{(r)}(u).
-$
+```text
+δ_u(l) · p_lj^(r)(u) ≥ δ_u(i) · p_ij^(r)(u)
+```
 
-For comparison, take their initial time $u=1$ and identify their hidden states $l,i,j$ with my thesis's $x,x',z$, respectively. Their initial score $\delta_1(l)=\pi_l f_l(x_1)$ corresponds to $\pi(x)Q_0(x)$ in the thesis (which indexes observations from zero). Their $p_{lj}^{(r)}(1)$ is a maximum continuation weight, excluding the terminal emission; for a block ending at thesis time $n$, take $r=n-1$ and multiply by the common terminal emission $Q_n(z)$. On supported endpoints this gives the continuation weight $C(x,z)$ used below (Lean: `continuation`).
+For comparison, take their initial time `u = 1` and identify their hidden states `l, i, j` with my thesis's `x, x′, z`, respectively. Their initial score `δ₁(l) = π_l · f_l(x₁)` corresponds to `π(x) · Q₀(x)` in the thesis (which indexes observations from zero). Their `p_lj^(r)(1)` is a maximum continuation weight, excluding the terminal emission; for a block ending at thesis time `n`, take `r = n − 1` and multiply by the common terminal emission `Q_n(z)`. On supported endpoints this gives the continuation weight `C(x,z)` used below (Lean: `continuation`).
 
 Thus the corresponding dominance inequality is
 
-$
-\pi(x)Q_0(x)C(x,z)\geq\pi(x')Q_0(x')C(x',z).
-$
+```text
+π(x) · Q₀(x) · C(x,z) ≥ π(x′) · Q₀(x′) · C(x′,z)
+```
 
 Where the denominators are positive, division and maximization over endpoints reachable from both origins yield the thesis's critical-ratio form
 
-$
-\frac{\pi(x)}{\pi(x')}\geq
-\frac{Q_0(x')}{Q_0(x)}
-\max_{z\in D_n(x)\cap D_n(x')}
-\frac{C(x',z)}{C(x,z)}.
-$
+```text
+π(x) / π(x′) ≥ Q₀(x′) / Q₀(x) · c(x′)
+
+c(x′) = max { C(x′,z) / C(x,z) :
+              z ∈ D_n(x) ∩ D_n(x′) }
+```
 
 Lember and Koloydenko also explicitly give a maximum-of-ratios reformulation for order-zero nodes immediately before introducing higher-order nodes. Their strong-node condition uses strict inequalities against competing origins, and they explicitly discuss the need for appropriate tie-breaking at weak nodes. The thesis and the Lean development restrict attention to relevant reachable or supported endpoints, so zero-weight cases need separate treatment rather than identifying the definitions verbatim.
 
